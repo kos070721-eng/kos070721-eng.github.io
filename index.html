@@ -7,17 +7,17 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg-color: #f8faf9;
-      --surface: #ffffff;
-      --role-bg: #f2f6f4;
-      --accent: #14532d;        /* 세련된 딥 포레스트 그린 */
-      --accent-hover: #166534;  /* 호버 시 살짝 밝은 딥 그린 */
-      --accent-soft: #ecfdf5;   /* 아주 은은한 민트-그린 배경 */
-      --accent-border: #bbf7d0; /* 옅은 그린 테두리 */
-      --text-main: #11181c;
-      --text-sub: #475550;
-      --text-muted: #687570;
-      --border-color: #e2e8e4;
+      --bg-color: #0b1913;          /* 전체 배경: 세련된 딥 포레스트 그린 */
+      --surface: #11241c;           /* 카드 및 박스 배경 */
+      --surface-hover: #162e24;     /* 카드 호버 시 배경 */
+      --role-bg: #0d1d16;           /* '내 역할' 내부 박스 배경 */
+      --accent: #6ee7b7;            /* 선명한 에메랄드 민트 포인트 */
+      --accent-soft: rgba(110, 231, 183, 0.12);
+      --accent-border: rgba(110, 231, 183, 0.28);
+      --text-main: #f3f7f5;         /* 제목·강조 글자: 또렷한 화이트 톤 */
+      --text-sub: #cbd5d0;          /* 본문 설명 글자: 가독성 좋은 밝은 그레이 민트 */
+      --text-muted: #8fa39a;        /* 보조 설명 글자 */
+      --border-color: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -29,6 +29,7 @@
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-color);
+      background-image: radial-gradient(circle at 85% 10%, rgba(52, 211, 153, 0.08), transparent 45%);
       color: var(--text-main);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
@@ -72,7 +73,7 @@
       letter-spacing: -0.03em;
       line-height: 1.15;
       margin-bottom: 12px;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     .role-line {
@@ -127,6 +128,7 @@
       font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     .section-count {
@@ -162,11 +164,12 @@
       font-weight: 600;
       padding: 8px 16px;
       border-radius: 10px;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
     .hashtag:hover {
-      border-color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
       color: var(--accent);
     }
 
@@ -185,13 +188,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .project-card:hover {
       transform: translateY(-3px);
-      border-color: #86efac;
-      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.06);
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
     }
 
     .card-head {
@@ -205,7 +208,7 @@
     .project-title {
       font-size: 1.25rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     .badge {
@@ -265,7 +268,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-sub);
-      background: var(--bg-color);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-color);
       padding: 4px 9px;
       border-radius: 6px;
@@ -296,7 +299,7 @@
     .btn:hover {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: #062117;
     }
 
     footer {
