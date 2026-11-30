@@ -7,24 +7,20 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg-color: #0b1913;          /* 전체 배경: 세련된 딥 포레스트 그린 */
-      --surface: #11241c;           /* 카드 및 박스 배경 */
-      --surface-hover: #162e24;     /* 카드 호버 시 배경 */
-      --role-bg: #0d1d16;           /* '내 역할' 내부 박스 배경 */
-      --accent: #6ee7b7;            /* 선명한 에메랄드 민트 포인트 */
+      --bg-color: #0b1913;
+      --surface: #11241c;
+      --surface-hover: #162e24;
+      --role-bg: #0d1d16;
+      --accent: #6ee7b7;
       --accent-soft: rgba(110, 231, 183, 0.12);
       --accent-border: rgba(110, 231, 183, 0.28);
-      --text-main: #f3f7f5;         /* 제목·강조 글자: 또렷한 화이트 톤 */
-      --text-sub: #cbd5d0;          /* 본문 설명 글자: 가독성 좋은 밝은 그레이 민트 */
-      --text-muted: #8fa39a;        /* 보조 설명 글자 */
+      --text-main: #f3f7f5;
+      --text-sub: #cbd5d0;
+      --text-muted: #8fa39a;
       --border-color: rgba(255, 255, 255, 0.1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -35,279 +31,98 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
-    /* 상단 히어로 섹션 */
-    header {
-      padding: 96px 0 76px;
-      border-bottom: 1px solid var(--border-color);
-    }
+    header { padding: 96px 0 76px; border-bottom: 1px solid var(--border-color); }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 12px;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--accent); margin-bottom: 12px;
     }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background-color: var(--accent); }
 
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
+    h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; color: #ffffff; }
 
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-      color: #ffffff;
-    }
+    .role-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.96rem; color: var(--text-muted); margin-bottom: 24px; }
+    .role-line span { color: var(--accent); font-weight: 700; margin-right: 6px; }
 
-    .role-line {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
+    .bio { max-width: 660px; font-size: 1.05rem; color: var(--text-sub); word-break: keep-all; }
 
-    .role-line span {
-      color: var(--accent);
-      font-weight: 700;
-      margin-right: 6px;
-    }
+    section { padding: 68px 0; border-bottom: 1px solid var(--border-color); }
+    section:last-of-type { border-bottom: none; }
 
-    .bio {
-      max-width: 660px;
-      font-size: 1.05rem;
-      color: var(--text-sub);
-      word-break: keep-all;
-    }
-
-    /* 섹션 공통 */
-    section {
-      padding: 68px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
+    .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px; }
     .section-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 3px 9px;
-      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 3px 9px; border-radius: 6px;
     }
+    h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    .section-count { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; }
 
-    h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .section-count {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* 01 About */
     .about-quote {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 24px 26px;
-      font-size: 1rem;
-      color: var(--text-sub);
-      word-break: keep-all;
+      background: var(--surface); border: 1px solid var(--border-color); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 24px 26px; font-size: 1rem; color: var(--text-sub); word-break: keep-all;
     }
 
-    /* 02 관심 분야 & 기술 */
-    .hashtags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .hashtags { display: flex; flex-wrap: wrap; gap: 10px; }
     .hashtag {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border-color); color: var(--text-main);
+      font-size: 0.92rem; font-weight: 600; padding: 8px 16px; border-radius: 10px;
       transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
+    .hashtag:hover { border-color: var(--accent-border); background: var(--surface-hover); color: var(--accent); }
 
-    .hashtag:hover {
-      border-color: var(--accent-border);
-      background: var(--surface-hover);
-      color: var(--accent);
-    }
-
-    /* 03 프로젝트 */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 20px;
-    }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
 
     .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
+    .project-card:hover { transform: translateY(-3px); border-color: var(--accent-border); background: var(--surface-hover); }
 
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-border);
-      background: var(--surface-hover);
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .project-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+    .project-title { font-size: 1.25rem; font-weight: 800; color: #ffffff; }
     .badge {
-      flex-shrink: 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 4px 10px;
-      border-radius: 999px;
+      flex-shrink: 0; font-size: 0.78rem; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 4px 10px; border-radius: 999px;
     }
+    .project-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+    .project-desc { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 18px; word-break: keep-all; }
 
-    .project-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
+    .role-box { background: var(--role-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; }
+    .role-label { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .role-text { font-size: 0.9rem; color: var(--text-main); word-break: keep-all; }
 
-    .project-desc {
-      font-size: 0.95rem;
-      color: var(--text-sub);
-      margin-bottom: 18px;
-      word-break: keep-all;
-    }
-
-    .role-box {
-      background: var(--role-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-    }
-
-    .role-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .role-text {
-      font-size: 0.9rem;
-      color: var(--text-main);
-      word-break: keep-all;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
     .tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-color);
-      padding: 4px 9px;
-      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; font-weight: 600;
+      color: var(--text-sub); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-color);
+      padding: 4px 9px; border-radius: 6px;
     }
 
-    .card-actions {
-      display: flex;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-color);
-    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border-color); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 8px 14px;
-      border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      font-size: 0.84rem; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 8px 13px; border-radius: 8px;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: #062117; }
 
-    .btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #062117;
+    .btn-sub {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
     }
+    .btn-sub:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--accent-border); color: var(--accent); }
 
-    footer {
-      padding: 36px 0 56px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    footer { padding: 36px 0 56px; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -317,11 +132,10 @@
       <h1>고세진</h1>
       <p class="role-line"><span>&gt;</span> 컴퓨터공학부 &nbsp;·&nbsp; Python &amp; 자동화</p>
       <p class="bio">
-        직접 만들어 보고 고쳐 나가면서 배우는 컴퓨터공학부 학생입니다. 반복되는 작업을 자동화하고 팀원들과 코드를 나누며 함께 결과를 완성하는 과정을 지향합니다.
+        직접 만들어 보고 고쳐 나가면서 배우는 컴퓨터공학부 학생입니다. 반복되는 작업을 자동화하고 팀원들과 코드를 나누며 함께 결과를 완성하는 과정을 좋아합니다.
       </p>
     </header>
 
-    <!-- 01 About -->
     <section id="about">
       <div class="section-header">
         <span class="section-num">01</span>
@@ -332,7 +146,6 @@
       </div>
     </section>
 
-    <!-- 02 관심 분야 & 기술 -->
     <section id="skills">
       <div class="section-header">
         <span class="section-num">02</span>
@@ -348,7 +161,6 @@
       </div>
     </section>
 
-    <!-- 03 프로젝트 -->
     <section id="projects">
       <div class="section-header">
         <span class="section-num">03</span>
@@ -357,7 +169,7 @@
       </div>
 
       <div class="project-grid">
-        <!-- 프로젝트 1: WearCast / Autofit -->
+        <!-- 프로젝트 1 -->
         <article class="project-card">
           <div>
             <div class="card-head">
@@ -382,11 +194,12 @@
             </div>
             <div class="card-actions">
               <a class="btn" href="https://github.com/hwangjh0220/Autofit_teamproject" target="_blank">GitHub →</a>
+              <a class="btn btn-sub" href="https://github.com/kos070721-eng/kos070721-eng.github.io/blob/main/wearcast.md" target="_blank">느낀점 &amp; 실행 방법 →</a>
             </div>
           </div>
         </article>
 
-        <!-- 프로젝트 2: 미니게임(행맨) -->
+        <!-- 프로젝트 2 -->
         <article class="project-card">
           <div>
             <div class="card-head">
@@ -410,11 +223,12 @@
             </div>
             <div class="card-actions">
               <a class="btn" href="https://github.com/hwangjh0220/minigame_poject" target="_blank">GitHub →</a>
+              <a class="btn btn-sub" href="https://github.com/kos070721-eng/kos070721-eng.github.io/blob/main/hangman.md" target="_blank">느낀점 &amp; 실행 방법 →</a>
             </div>
           </div>
         </article>
 
-        <!-- 프로젝트 3: API_weather -->
+        <!-- 프로젝트 3 -->
         <article class="project-card">
           <div>
             <div class="card-head">
@@ -438,6 +252,7 @@
             </div>
             <div class="card-actions">
               <a class="btn" href="https://github.com/kos070721-eng/API_weather" target="_blank">GitHub →</a>
+              <a class="btn btn-sub" href="https://github.com/kos070721-eng/kos070721-eng.github.io/blob/main/weather-api.md" target="_blank">느낀점 &amp; 실행 방법 →</a>
             </div>
           </div>
         </article>
