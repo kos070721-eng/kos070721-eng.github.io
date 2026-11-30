@@ -3,33 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>고세진 | GitHub 포트폴리오</title>
+  <title>고세진 | Portfolio</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    h1 { margin-bottom: 6px; }
-    .subtitle { color: #555; margin-bottom: 32px; }
-    .card { border: 1px solid #ddd; border-radius: 10px; padding: 18px; margin-top: 16px; }
-    .card a { color: #0969da; text-decoration: none; font-size: 1.1rem; font-weight: bold; }
-    .card a:hover { text-decoration: underline; }
-    .tag { display: inline-block; background: #f1f3f5; color: #495057; font-size: 0.8rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; }
+    :root {
+      --bg-color: #fafafa;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 상단 히어로 섹션 */
+    header {
+      padding: 110px 0 90px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .role {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .role span {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .bio {
+      max-width: 640px;
+      font-size: 1.08rem;
+      color: var(--text-sub);
+      margin-bottom: 30px;
+      word-break: keep-all;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    /* 공통 섹션 스타일 */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* About 박스 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .info-box h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .info-box p {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    /* Projects 카드 */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .project-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    footer {
+      padding: 40px 0 60px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
-  <h1>안녕하세요, 고세진입니다</h1>
-  <p class="subtitle">진행한 개발 프로젝트와 코드를 정리한 GitHub 홈페이지입니다.</p>
+  <div class="container">
+    <!-- 상단 소개 -->
+    <header>
+      <div class="eyebrow">// PORTFOLIO</div>
+      <h1>고세진</h1>
+      <p class="role"><span>&gt;</span> 컴퓨터공학부 &nbsp;·&nbsp; 소프트웨어 개발</p>
+      <p class="bio">
+        일상의 작은 불편함을 코드로 자동화하고 해결하는 재미로 개발을 배워가는 컴퓨터공학부 학생입니다.
+        혼자 고민하기보다 팀원들과 GitHub로 협업하며 직접 부딪히고 구현하는 과정을 열심히 배우고 있습니다.
+      </p>
+      <div class="pills">
+        <span class="pill">컴퓨터공학부</span>
+        <span class="pill">Python · C</span>
+        <span class="pill">자동화 & 협업</span>
+      </div>
+    </header>
 
-  <h2>프로젝트</h2>
+    <!-- 01 About -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="info-box">
+          <h3>// FOCUS</h3>
+          <p>기초 프로그래밍부터 API 연동, GitHub Actions를 활용한 자동화 워크플로우 구축까지 폭넓게 경험하고 있습니다.</p>
+        </div>
+        <div class="info-box">
+          <h3>// TECH STACK</h3>
+          <p>Python, C, HTML/CSS<br />Git / GitHub, GitHub Actions, Arduino</p>
+        </div>
+      </div>
+    </section>
 
-  <div class="card">
-    <a href="https://github.com/hwangjh0220/Autofit_teamproject" target="_blank">WearCast (Autofit) - 날씨 기반 옷차림 추천 봇</a>
-    <p>매일 아침 기온·미세먼지 데이터를 수집해 옷차림을 추천하고 텔레그램으로 자동 발송하는 파이썬 프로젝트</p>
-    <span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">Telegram API</span>
-  </div>
+    <!-- 02 Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Projects</h2>
+      </div>
+      <div class="project-list">
+        <a class="project-card" href="https://github.com/hwangjh0220/Autofit_teamproject" target="_blank">
+          <div class="project-top">
+            <span class="project-title">WearCast (Autofit) — 날씨 기반 옷차림 추천 봇</span>
+            <span class="project-link">GitHub ↗</span>
+          </div>
+          <p class="project-desc">
+            매일 아침 지역 기온과 미세먼지 데이터를 수집해 AI로 적절한 옷차림을 추천하고, GitHub Actions 스케줄러를 통해 텔레그램으로 자동 발송하는 팀 프로젝트입니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Telegram API</span>
+            <span class="tag">Gemini API</span>
+          </div>
+        </a>
 
-  <div class="card">
-    <a href="https://github.com/kos070721-eng" target="_blank">추가 프로젝트 제목</a>
-    <p>여기에 다른 프로젝트의 주소와 한 줄 설명을 적어주세요.</p>
-    <span class="tag">Python</span><span class="tag">C</span>
+        <a class="project-card" href="https://github.com/kos070721-eng/API_weather" target="_blank">
+          <div class="project-top">
+            <span class="project-title">API_weather — 기상청 API 날씨 조회 프로그램</span>
+            <span class="project-link">GitHub ↗</span>
+          </div>
+          <p class="project-desc">
+            공공데이터 날씨 API를 연동해 실시간 기상 정보를 조회하고 원하는 형태로 가공하는 파이썬 애플리케이션입니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Git</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://github.com/kos070721-eng" target="_blank">
+          <div class="project-top">
+            <span class="project-title">Python 행맨(Hangman) 미니게임</span>
+            <span class="project-link">GitHub ↗</span>
+          </div>
+          <p class="project-desc">
+            순수 함수 구조와 ASCII 아트 진행도를 적용하고, 단위 테스트 및 GitHub CI 워크플로우를 구축해 협업한 미니게임 프로젝트입니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Unit Test</span>
+            <span class="tag">GitHub CI</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Go Sejin. Built with GitHub Pages.
+    </footer>
   </div>
 </body>
 </html>
