@@ -8,8 +8,10 @@
 
 ## 2. 실행 방법
 1. 저장소를 클론합니다: `git clone https://github.com/hwangjh0220/Autofit_teamproject.git`
-2. 필요한 패키지를 설치합니다: `pip install -r requirements.txt`
-3. GitHub Secrets에 기상청 API 키와 텔레그램 토큰을 등록하면 매일 정해진 시간에 자동 실행됩니다.
+2. 저장소 폴더로 이동합니다: `cd Autofit_teamproject`
+3. 필수 패키지를 설치합니다 (`requests`, `python-dotenv`, `schedule`): `pip install -r requirements.txt`
+4. GitHub 저장소의 `Settings -> Secrets and variables -> Actions`(또는 로컬 `.env`)에 기상청 API 키와 텔레그램 토큰 등 필요한 환경변수를 등록합니다.
+5. GitHub Actions 스케줄에 따라 매일 정해진 시간에 자동으로 날씨 데이터를 불러오고 옷차림 추천 메시지가 발송됩니다.
 
 ---
 
