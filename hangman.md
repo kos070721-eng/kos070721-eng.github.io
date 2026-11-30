@@ -8,8 +8,9 @@
 
 ## 2. 실행 방법
 1. 저장소를 클론합니다: `git clone https://github.com/hwangjh0220/minigame_poject.git`
-2. 저장소 폴더로 이동한 뒤 파이썬 실행 환경에서 프로젝트를 실행합니다: `python main.py`
-3. 화면 안내에 따라 미니게임 메뉴에서 행맨을 선택한 뒤 글자를 입력하며 플레이합니다.
+2. 저장소 폴더로 이동한 뒤 가상환경(`venv`)을 생성하고 활성화합니다.
+3. 필요한 패키지를 설치합니다 (`pytest>=8.0`, `black>=24.0`, `flake8>=7.0`): `pip install -r requirements.txt`[cite: 6]
+4. 파이썬 실행 환경에서 프로젝트를 실행한 뒤, 안내에 따라 행맨을 선택해 플레이합니다 (`python main.py`).
 
 ---
 
