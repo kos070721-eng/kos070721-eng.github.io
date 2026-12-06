@@ -20,10 +20,10 @@ WearCast는 매일 아침 그날의 날씨와 미세먼지 정보를 자동으�
 
 | 팀원 | 담당 |
 |---|---|
-| 팀원 1 (작성자) | 날씨·미세먼지 수집(`modules/weather.py`), `main.py` 연결, GitHub Actions 자동 실행 설정 |
-| 팀원 2 | 옷장 데이터와 AI 추천(`modules/recommendation.py`, `data/wardrobe.json`) |
-| 팀원 3 | 텔레그램 발송(`modules/notifier.py`) |
-| 팀원 4 | (역할 입력) |
+| 고세진 | 날씨·미세먼지 수집(`modules/weather.py`), main 브랜치 병합 관리, GitHub Actions 자동 실행 설정 |
+| 양소제 | 옷장 데이터와 AI 추천(`modules/recommendation.py`, `data/wardrobe.json`) |
+| 싱 프라쉬나 | 텔레그램 발송(`modules/notifier.py`) |
+| 황정호 | 	프로젝트(저장소) 생성과 꾸미기, `main.py` 연결, main 브랜치 병합 관리 |
 
 ### 사용 기술
 
